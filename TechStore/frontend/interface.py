@@ -1,7 +1,9 @@
 import flet as ft
 
+from .catalogo import CATALOGO_PRODUCTOS
+
 # ---------------------------------------------------------------------------
-# Personalizacion rapida: colores, tamanos y datos ficticios de TechStore.
+# Personalización rápida de colores y tipografía de TechStore.
 # ---------------------------------------------------------------------------
 COLOR_BG = "#F8F6F6"
 COLOR_TEXT = "#080D2B"
@@ -12,14 +14,6 @@ COLOR_LAVENDER = "#E8E8FC"
 COLOR_BORDER = "#DADCE7"
 COLOR_CARD = "#FCFBFC"
 FONT = "Segoe UI"
-
-PRODUCTS = [
-    ("Laptop Air 14", "₡349 900", "images/laptop-air-14.png"),
-    ("Audífonos Nova", "₡39 900", "images/audifonos-nova.png"),
-    ("Teclado Aura", "₡29 900", "images/teclado-aura.png"),
-    ("Mouse Flux", "₡18 900", "images/mouse-flux.png"),
-]
-
 
 def build_header():
     return ft.Container(
@@ -33,6 +27,7 @@ def build_header():
                     vertical_alignment=ft.CrossAxisAlignment.CENTER,
                     spacing=8,
                     controls=[
+                        # Logotipo del encabezado: sustituye este icono por una imagen local.
                         ft.Icon(ft.Icons.MEMORY, color=COLOR_BLUE, size=32),
                         ft.Text("TechStore", size=36, weight=ft.FontWeight.BOLD, color=COLOR_TEXT, font_family=FONT),
                     ],
@@ -84,6 +79,7 @@ def build_header():
 
 
 def build_banner():
+    # La interfaz actual solo tiene este banner. Los banners secundarios aún no existen.
     return ft.Container(
         height=330,
         border_radius=18,
@@ -117,7 +113,7 @@ def build_banner():
                     alignment=ft.alignment.Alignment(1, 0),
                     padding=20,
                     content=ft.Image(
-                        src="images/banner-techstore.png",
+                        src="images/banner-techstore.png",  # Imagen del banner principal, relativa a assets/.
                         fit=ft.BoxFit.CONTAIN,
                         width=520,
                         height=290,
@@ -206,7 +202,13 @@ def build_product_card(name, price, image_src):
             spacing=10,
             horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
             controls=[
-                ft.Image(src=image_src, height=190, fit=ft.BoxFit.COVER, border_radius=8),
+                ft.Image(
+                    src=image_src,
+                    height=190,
+                    fit=ft.BoxFit.COVER,
+                    border_radius=8,
+                    error_content=ft.Icon(ft.Icons.IMAGE_NOT_SUPPORTED, color=COLOR_TEXT_SECONDARY),
+                ),
                 ft.Text(name, size=23, weight=ft.FontWeight.BOLD, color=COLOR_TEXT, font_family=FONT),
                 ft.Text(price, size=27, weight=ft.FontWeight.BOLD, color=COLOR_TEXT, font_family=FONT),
                 ft.Container(
@@ -222,7 +224,10 @@ def build_product_card(name, price, image_src):
 
 
 def build_products():
-    cards = [build_product_card(n, p, s) for (n, p, s) in PRODUCTS]
+    cards = []
+    for product in CATALOGO_PRODUCTOS:
+        price = f"₡{product['precio']:,}".replace(",", " ")
+        cards.append(build_product_card(product["nombre"], price, product["imagen"]))
     return ft.Container(
         margin=ft.margin.Margin.symmetric(horizontal=28, vertical=12),
         content=ft.ResponsiveRow(spacing=14, run_spacing=14, controls=cards),
@@ -241,6 +246,7 @@ def build_footer():
                 ft.Row(
                     spacing=8,
                     controls=[
+                        # Logotipo del pie: usa aquí la misma imagen que en el encabezado.
                         ft.Icon(ft.Icons.MEMORY, color=COLOR_BLUE, size=24),
                         ft.Text("TechStore", size=20, weight=ft.FontWeight.BOLD, color=COLOR_TEXT, font_family=FONT),
                     ],
