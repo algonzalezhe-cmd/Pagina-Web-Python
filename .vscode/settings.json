@@ -1,0 +1,17 @@
+{
+  "cSpell.words": [
+    "abre",
+    "dirección",
+    "esta",
+    "flet",
+    "mensajes",
+    "navegador",
+    "respondió",
+    "revisa",
+    "sansio",
+    "tiempo"
+  ],
+  "terminal.integrated.env.windows": {
+    "PATH": "C:\\Program Files\\Git\\cmd;${env:PATH}"
+  }
+}
